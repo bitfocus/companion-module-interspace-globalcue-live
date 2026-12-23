@@ -3,6 +3,21 @@
 All notable changes to this module are documented in this file.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.0.2] - 2026-12-23
+
+### Security
+
+- Updated the development dependencies that carried the reported advisories, all of them via
+  `minimatch`/`brace-expansion`: `rimraf` (glob 13 to 15) and `typescript-eslint` (whose
+  `typescript-estree` moved from `minimatch` ^10 to ^11). This clears GHSA-6j4f-fj2g-mc7p,
+  GHSA-3g3m-2fjr-6pw4, GHSA-qxr8-q827-836c, GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4.
+  No runtime dependency was affected, so the behaviour of the module is unchanged.
+
+### Changed
+
+- Updated `eslint` to 10.x, which is no longer end-of-life and matches what
+  `@companion-module/tools` expects, removing a peer dependency warning on install.
+
 ## [1.0.1] - 2026-09-20
 
 ### Fixed
